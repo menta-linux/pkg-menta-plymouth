@@ -1,0 +1,22 @@
+Source: menta-plymouth
+Section: misc
+Priority: optional
+Maintainer: Menta Linux <packages@menta-linux.invalid>
+Build-Depends: debhelper-compat (= 13),
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/KeremSoke/menta-plymouth
+
+Package: plymouth-theme-orbit-plane
+Architecture: all
+Depends: plymouth,
+         ${misc:Depends},
+Recommends: plymouth-themes,
+Description: Orbit Plane boot splash theme for Plymouth (Menta Linux)
+ A procedurally generated Plymouth boot splash: a fixed-tilt planet with a
+ ring and a MATE-inspired triangle orbiting it. This is the default boot
+ splash of Menta Linux.
+ .
+ The theme is registered as an alternative for default.plymouth and, on first
+ installation, selected as the Plymouth theme unless the administrator already
+ chose one in /etc/plymouth/plymouthd.conf.

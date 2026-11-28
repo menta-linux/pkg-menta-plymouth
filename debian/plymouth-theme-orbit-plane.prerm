@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+THEME=orbit-plane
+
+case "$1" in
+    remove|deconfigure)
+        update-alternatives --remove default.plymouth \
+            /usr/share/plymouth/themes/$THEME/$THEME.plymouth
+        # do not leave the configuration pointing at a theme that is gone
+        if grep -qs "^[[:space:]]*Theme[[:space:]]*=[[:space:]]*$THEME[[:space:]]*\$" /etc/plymouth/plymouthd.conf; then
+            sed -i "/^[[:space:]]*Theme[[:space:]]*=[[:space:]]*$THEME[[:space:]]*\$/d" /etc/plymouth/plymouthd.conf
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+
+THEME=orbit-plane
+DIR=/usr/share/plymouth/themes/$THEME
+
+case "$1" in
+    configure)
+        update-alternatives --install /usr/share/plymouth/themes/default.plymouth \
+            default.plymouth "$DIR/$THEME.plymouth" 100
+
+        # On first installation make this the boot splash, unless the
+        # administrator already picked a theme.
+        if [ -z "$2" ] && [ -x /usr/sbin/plymouth-set-default-theme ] &&
+           ! grep -qs '^[[:space:]]*Theme[[:space:]]*=' /etc/plymouth/plymouthd.conf; then
+            plymouth-set-default-theme "$THEME" || true
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+case "$1" in
+    configure|abort-upgrade|abort-remove|abort-deconfigure)
+        if command -v update-initramfs >/dev/null 2>&1 &&
+           [ -e /etc/initramfs-tools/initramfs.conf ]; then
+            update-initramfs -u -k all
+        fi
+        ;;
+esac
+
+exit 0
